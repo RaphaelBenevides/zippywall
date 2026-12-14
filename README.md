@@ -6,13 +6,13 @@
 
 🌐 **No ar:** [zippywall.com.br](https://zippywall.com.br)
 
-Site comercial e catálogo digital que desenvolvi sozinho, de ponta a ponta, para a empresa onde trabalho (Poliméricos Brasil). A pessoa navega pelos produtos, vê cada estampa aplicada em ambientes reais e compra direto pelo anúncio no Mercado Livre.
+Site comercial e catálogo digital que desenvolvi de forma independente, de ponta a ponta, para a empresa onde trabalho (Poliméricos Brasil). A pessoa navega pelos produtos, vê cada estampa aplicada em ambientes reais e compra direto pelo anúncio no Mercado Livre.
 
 **Tecnologias:** Next.js (App Router) · React · TypeScript · Tailwind CSS · Zustand · publicado na Hostinger
 
 **Destaques do projeto**
 - Catálogo com categorias, coleções, ambientes e busca
-- Página de produto com galeria, zoom na imagem e botão de compra integrado ao Mercado Livre
+- Página de produto com galeria, zoom na imagem e botão que direciona a compra para o anúncio no Mercado Livre
 - Favoritos salvos no navegador (Zustand + localStorage)
 - SEO com metadata, Open Graph e JSON-LD (schema.org)
 - Desenvolvimento assistido por IA (Claude e ChatGPT) para gerar, revisar e depurar código
