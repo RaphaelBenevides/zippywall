@@ -2,6 +2,8 @@
 
 # ZippyWall — Site e Catálogo Digital de Papel de Parede
 
+[![CI](https://github.com/RaphaelBenevides/zippywall/actions/workflows/ci.yml/badge.svg)](https://github.com/RaphaelBenevides/zippywall/actions/workflows/ci.yml)
+
 🌐 **No ar:** [zippywall.com.br](https://zippywall.com.br)
 
 Site comercial e catálogo digital que desenvolvi sozinho, de ponta a ponta, para a empresa onde trabalho (Poliméricos Brasil). A pessoa navega pelos produtos, vê cada estampa aplicada em ambientes reais e compra direto pelo anúncio no Mercado Livre.
