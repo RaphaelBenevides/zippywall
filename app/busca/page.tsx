@@ -34,7 +34,7 @@ export default async function BuscaPage({ searchParams }: PageProps) {
         </div>
 
         <h1 className="font-display text-[32px] text-ink tracking-tightest mb-2">
-          Resultados para "{q}"
+          Resultados para &quot;{q}&quot;
         </h1>
         <p className="text-[14px] text-ink/50 mb-10">
           {results.length === 0
@@ -47,8 +47,8 @@ export default async function BuscaPage({ searchParams }: PageProps) {
         {results.length === 0 ? (
           <p className="text-[14px] text-ink/60 max-w-md">
             Não encontramos nada com esse termo. Tente palavras mais simples, como o nome
-            de uma textura ("floral", "pássaros", "mármore") ou de um ambiente ("sala",
-            "quarto").
+            de uma textura (&quot;floral&quot;, &quot;pássaros&quot;, &quot;mármore&quot;) ou de um ambiente (&quot;sala&quot;,
+            &quot;quarto&quot;).
           </p>
         ) : (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-12">

@@ -21,7 +21,7 @@ Autor: **Raphael Benevides** — [LinkedIn](https://www.linkedin.com/in/raphael-
 
 ## Detalhes técnicos
 
-E-commerce premium de papel de parede, construído com Next.js 15 (App Router), TypeScript, Tailwind CSS e Zustand.
+Catálogo digital de papel de parede construído com Next.js 15 (App Router), TypeScript, Tailwind CSS e Zustand. As páginas de produto são geradas de forma estática no build (SSG), o que deixa o site rápido e bom para SEO.
 
 ## Modelo do site
 
@@ -37,6 +37,17 @@ npm run dev
 ```
 
 Abra http://localhost:3000
+
+Outros comandos:
+
+```bash
+npm run build      # versão de produção
+npm run lint       # ESLint (regras do Next.js)
+npm run typecheck  # verificação de tipagem (TypeScript)
+npm test           # testes automatizados (Vitest)
+```
+
+O projeto não usa variáveis de ambiente: os produtos ficam em `lib/data/products.ts`.
 
 ## O que já está pronto
 
@@ -58,3 +69,29 @@ components/    → layout, home, product, wishlist
 lib/           → tipos, dados dos produtos, busca e store de favoritos
 public/        → imagens da marca, produtos e ambientes
 ```
+
+## Arquitetura
+
+```mermaid
+flowchart LR
+    D[lib/data: catálogo de produtos] --> P[app: páginas geradas no build]
+    R[lib: busca e calculadoras de rolo/painel] --> C[components]
+    W[lib/store: favoritos com Zustand + localStorage] --> C
+    P --> C
+    C -->|botão Comprar| ML[(Anúncio no Mercado Livre)]
+```
+
+## Testes automatizados
+
+Testes com **Vitest** nas regras que, se quebrarem, afetam a venda:
+
+| Arquivo | O que verifica |
+|---|---|
+| `lib/search.test.ts` | Busca sem acentos, prioridade do nome sobre a categoria e limite de resultados |
+| `lib/data/panelConfig.test.ts` | Conversão de medidas e divisão do painel sob medida em faixas de até 45 cm |
+| `lib/data/rollConfig.test.ts` | Quantidade de rolos pela largura da parede e limites de altura |
+| `lib/data/products.test.ts` | Catálogo sem ids/slugs repetidos, links de compra do Mercado Livre e imagens existentes |
+
+## Integração contínua
+
+A cada push na `main` e em cada pull request, o GitHub Actions (`.github/workflows/ci.yml`) roda lint, tipagem, testes e build. O deploy na Hostinger continua manual.
