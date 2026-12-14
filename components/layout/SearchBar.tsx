@@ -132,12 +132,12 @@ export function SearchBar({ variant = "desktop" }: { variant?: "desktop" | "mobi
                 onClick={goToFullResults}
                 className="block w-full text-center px-4 py-3 text-[13px] font-medium text-navy hover:bg-mist/60 hover:text-navy-deep transition-colors border-t hairline"
               >
-                Ver todos os {allResults.length} resultados para "{trimmed}"
+                Ver todos os {allResults.length} resultados para &quot;{trimmed}&quot;
               </button>
             </>
           ) : (
             <p className="px-4 py-5 text-[13px] text-ink/50 text-center">
-              Nenhum produto encontrado para "{query}".
+              Nenhum produto encontrado para &quot;{query}&quot;.
             </p>
           )}
         </div>
