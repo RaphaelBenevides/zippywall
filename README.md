@@ -97,3 +97,12 @@ Testes com **Vitest** nas regras que, se quebrarem, afetam a venda:
 ## Integração contínua
 
 A cada push na `main` e em cada pull request, o GitHub Actions (`.github/workflows/ci.yml`) roda lint, tipagem, testes e build. O deploy na Hostinger continua manual.
+
+## Minha participação
+Projeto individual. Fiz o levantamento do que a empresa precisava junto ao marketing, o desenvolvimento do site, a organização do catálogo e das imagens dos produtos, os testes e a publicação na Hostinger com domínio próprio. Usei IA generativa (Claude e ChatGPT) como apoio para gerar, revisar e depurar código.
+
+## Desafios técnicos e soluções
+- **Painéis sob medida:** paredes grandes precisam ser divididas em faixas numeradas. A regra de divisão em faixas de até 45 cm ficou isolada em `lib/data/panelConfig.ts` e coberta por testes.
+- **Cálculo de rolos:** a quantidade de rolos depende da largura da parede e tem limites de altura; a regra tem testes próprios para não quebrar em mudanças futuras.
+- **Catálogo confiável:** com dezenas de produtos cadastrados à mão, um teste confere se não há ids ou slugs repetidos, se todo produto tem link de compra e se as imagens existem.
+- **Performance e SEO:** páginas de produto geradas no build (SSG), com metadata, Open Graph e JSON-LD.
