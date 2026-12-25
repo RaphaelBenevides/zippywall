@@ -1,0 +1,6 @@
+Fontes usadas no site, guardadas no projeto para o build não depender do Google Fonts.
+
+Todas sob a SIL Open Font License 1.1 (https://openfontlicense.org):
+- Fraunces: Copyright 2020 The Fraunces Project Authors (github.com/undercasetype/Fraunces)
+- Inter: Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
+- IBM Plex Mono: Copyright 2017 IBM Corp.
