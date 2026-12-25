@@ -1,12 +1,12 @@
 ![ZippyWall — página inicial do site](app/opengraph-image.png)
 
-# ZippyWall — Site e Catálogo Digital de Papel de Parede
+# ZippyWall — Catálogo digital de papel de parede
 
 [![CI](https://github.com/RaphaelBenevides/zippywall/actions/workflows/ci.yml/badge.svg)](https://github.com/RaphaelBenevides/zippywall/actions/workflows/ci.yml)
 
 🌐 **No ar:** [zippywall.com.br](https://zippywall.com.br)
 
-Site comercial e catálogo digital que desenvolvi de forma independente, de ponta a ponta, para a empresa onde trabalho (Poliméricos Brasil). A pessoa navega pelos produtos, vê cada estampa aplicada em ambientes reais e compra direto pelo anúncio no Mercado Livre.
+Catálogo digital que apresenta os 42 produtos da marca e direciona a compra para o Mercado Livre. **Em produção, contribuiu para um aumento de cerca de 27% nas vendas**, segundo o time comercial. O cliente navega pelos produtos, visualiza cada estampa aplicada em ambientes e conclui a compra no anúncio.
 
 **Tecnologias:** Next.js (App Router) · React · TypeScript · Tailwind CSS · Zustand · publicado na Hostinger
 
@@ -15,7 +15,7 @@ Site comercial e catálogo digital que desenvolvi de forma independente, de pont
 - Página de produto com galeria, zoom na imagem e botão que direciona a compra para o anúncio no Mercado Livre
 - Favoritos salvos no navegador (Zustand + localStorage)
 - SEO com metadata, Open Graph e JSON-LD (schema.org)
-- Desenvolvimento assistido por IA (Claude e ChatGPT) para gerar, revisar e depurar código
+- IA generativa (Claude e ChatGPT) como apoio ao desenvolvimento, com validação dos resultados
 
 Autor: **Raphael Benevides** — [LinkedIn](https://www.linkedin.com/in/raphael-benevides) · Estudante de Engenharia de Software (FIAP)
 
@@ -23,13 +23,13 @@ Autor: **Raphael Benevides** — [LinkedIn](https://www.linkedin.com/in/raphael-
 
 ## Detalhes técnicos
 
-Catálogo digital de papel de parede construído com Next.js 15 (App Router), TypeScript, Tailwind CSS e Zustand. As páginas de produto são geradas de forma estática no build (SSG), o que deixa o site rápido e bom para SEO.
+Catálogo digital de papel de parede construído com Next.js 15 (App Router), TypeScript, Tailwind CSS e Zustand. As páginas de produto são geradas de forma estática no build (SSG), com ganho de desempenho e de SEO.
 
-## Modelo do site
+## Modelo de negócio
 
-O ZippyWall funciona como **vitrine/catálogo** — a pessoa navega pelos produtos, vê fotos aplicadas em ambientes reais, escolhe o pacote de folhas, mas a **compra em si acontece no Mercado Livre**. Não há carrinho, checkout, login ou processamento de pagamento no site.
+O ZippyWall funciona como **catálogo**: o cliente navega pelos produtos, visualiza as estampas aplicadas em ambientes e escolhe o pacote de folhas, e a **compra é concluída no Mercado Livre**. Não há carrinho, checkout, login ou processamento de pagamento no site.
 
-Cada produto tem um link (`mlLink`, em `lib/data/products.ts`). Ao clicar em "Comprar", a pessoa é redirecionada para o anúncio no Mercado Livre, em uma nova aba.
+Cada produto tem um link (`mlLink`, em `lib/data/products.ts`). Ao clicar em "Comprar", o cliente é redirecionado para o anúncio no Mercado Livre, em uma nova aba.
 
 ## Como rodar
 
@@ -51,7 +51,7 @@ npm test           # testes automatizados (Vitest)
 
 O projeto não usa variáveis de ambiente: os produtos ficam em `lib/data/products.ts`.
 
-## O que já está pronto
+## Funcionalidades
 
 - **Header** com logo, busca centralizada e favoritos
 - **Mega Menu** completo (Categorias, Estilos, Ambientes, Coleções), com drawer mobile
@@ -85,7 +85,7 @@ flowchart LR
 
 ## Testes automatizados
 
-Testes com **Vitest** nas regras que, se quebrarem, afetam a venda:
+Testes com **Vitest** nas regras críticas para a venda:
 
 | Arquivo | O que verifica |
 |---|---|
@@ -96,13 +96,17 @@ Testes com **Vitest** nas regras que, se quebrarem, afetam a venda:
 
 ## Integração contínua
 
-A cada push na `main` e em cada pull request, o GitHub Actions (`.github/workflows/ci.yml`) roda lint, tipagem, testes e build. O deploy na Hostinger continua manual.
+A cada push na `main` e em cada pull request, o GitHub Actions (`.github/workflows/ci.yml`) roda lint, tipagem, testes e build. O deploy na Hostinger é feito manualmente.
 
-## Minha participação
-Projeto individual. Fiz o levantamento do que a empresa precisava junto ao marketing, o desenvolvimento do site, a organização do catálogo e das imagens dos produtos, os testes e a publicação na Hostinger com domínio próprio. Usei IA generativa (Claude e ChatGPT) como apoio para gerar, revisar e depurar código.
+## Responsabilidades
+**Raphael Benevides**, estudante de Engenharia de Software: responsável pelo planejamento, desenvolvimento e publicação, com IA generativa (Claude e ChatGPT) como apoio e validação dos resultados.
+- Levantamento de requisitos com o time de marketing
+- Desenvolvimento da aplicação e organização do catálogo e das imagens
+- Testes automatizados e integração contínua
+- Publicação na Hostinger, com domínio próprio
 
 ## Desafios técnicos e soluções
 - **Painéis sob medida:** paredes grandes precisam ser divididas em faixas numeradas. A regra de divisão em faixas de até 45 cm ficou isolada em `lib/data/panelConfig.ts` e coberta por testes.
-- **Cálculo de rolos:** a quantidade de rolos depende da largura da parede e tem limites de altura; a regra tem testes próprios para não quebrar em mudanças futuras.
-- **Catálogo confiável:** com dezenas de produtos cadastrados à mão, um teste confere se não há ids ou slugs repetidos, se todo produto tem link de compra e se as imagens existem.
+- **Cálculo de rolos:** a quantidade de rolos depende da largura da parede e tem limites de altura; a regra tem testes próprios, que previnem regressões.
+- **Catálogo confiável:** um teste automatizado garante que não haja ids ou slugs repetidos, que todo produto tenha link de compra e que as imagens existam.
 - **Performance e SEO:** páginas de produto geradas no build (SSG), com metadata, Open Graph e JSON-LD.
